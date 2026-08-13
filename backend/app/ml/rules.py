@@ -1,0 +1,212 @@
+"""Rule-based keyword matching for first-pass auto-categorization."""
+
+from __future__ import annotations
+
+# keyword (lowercase) -> category name
+KEYWORD_RULES: list[tuple[list[str], str]] = [
+    (
+        [
+            "whole foods",
+            "trader joe",
+            "safeway",
+            "kroger",
+            "costco",
+            "walmart grocery",
+            "aldi",
+            "grocery",
+            "supermarket",
+            "publix",
+            "heb ",
+            "sprouts",
+        ],
+        "Groceries",
+    ),
+    (
+        [
+            "starbucks",
+            "mcdonald",
+            "chipotle",
+            "restaurant",
+            "cafe",
+            "coffee",
+            "uber eats",
+            "doordash",
+            "grubhub",
+            "pizza",
+            "wendy",
+            "taco bell",
+            "dunkin",
+            "panera",
+            "subway",
+            "dining",
+        ],
+        "Dining",
+    ),
+    (
+        [
+            "uber",
+            "lyft",
+            "shell",
+            "chevron",
+            "exxon",
+            "gas station",
+            "parking",
+            "metro",
+            "transit",
+            "toll",
+            "dmv",
+            "fuel",
+            "gas ",
+        ],
+        "Transportation",
+    ),
+    (
+        [
+            "rent",
+            "mortgage",
+            "landlord",
+            "apartment",
+            "hoa",
+            "property management",
+        ],
+        "Housing",
+    ),
+    (
+        [
+            "electric",
+            "pg&e",
+            "pge",
+            "water bill",
+            "internet",
+            "comcast",
+            "verizon",
+            "at&t",
+            "att ",
+            "t-mobile",
+            "utility",
+            "utilities",
+            "spectrum",
+            "gas bill",
+        ],
+        "Utilities",
+    ),
+    (
+        [
+            "netflix",
+            "spotify",
+            "hulu",
+            "disney+",
+            "disney plus",
+            "hbo",
+            "youtube premium",
+            "apple music",
+            "paramount+",
+            "subscription",
+            "prime video",
+            "adobe",
+            "microsoft 365",
+            "icloud",
+        ],
+        "Subscriptions",
+    ),
+    (
+        [
+            "amc",
+            "cinema",
+            "movie",
+            "concert",
+            "ticketmaster",
+            "steam",
+            "playstation",
+            "xbox",
+            "nintendo",
+            "spotify",
+            "entertainment",
+        ],
+        "Entertainment",
+    ),
+    (
+        [
+            "amazon",
+            "target",
+            "walmart",
+            "best buy",
+            "nordstrom",
+            "macy",
+            "ebay",
+            "etsy",
+            "shopping",
+            "ikea",
+        ],
+        "Shopping",
+    ),
+    (
+        [
+            "pharmacy",
+            "cvs",
+            "walgreens",
+            "doctor",
+            "hospital",
+            "dental",
+            "clinic",
+            "health",
+            "insurance",
+            "urgent care",
+            "labcorp",
+        ],
+        "Healthcare",
+    ),
+    (
+        [
+            "airline",
+            "hotel",
+            "airbnb",
+            "booking.com",
+            "expedia",
+            "marriott",
+            "hilton",
+            "united airlines",
+            "delta",
+            "southwest",
+            "travel",
+            "flight",
+        ],
+        "Travel",
+    ),
+    (
+        [
+            "payroll",
+            "direct deposit",
+            "salary",
+            "paycheck",
+            "employer",
+            "deposit interest",
+            "dividend",
+            "refund",
+            "tax refund",
+        ],
+        "Income",
+    ),
+    (
+        [
+            "transfer",
+            "venmo",
+            "zelle",
+            "paypal",
+            "wire",
+            "ach",
+            "payment thank you",
+        ],
+        "Transfers",
+    ),
+]
+
+
+def match_category(description: str, merchant: str | None = None) -> str | None:
+    """Return category name if a keyword rule matches, else None."""
+    text = f"{description or ''} {merchant or ''}".lower()
+    for keywords, category in KEYWORD_RULES:
+        for kw in keywords:
+            if kw in text:
+                return category
+    return None
